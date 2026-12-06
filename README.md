@@ -87,3 +87,38 @@ curl -X DELETE "http://127.0.0.1:8000/delete/employee?empId=21"
 ## Data Persistence
 
 Employee data is stored in a Python list. Changes made while the server is running will be lost when the application restarts.
+
+## Project Files
+
+| File | Description |
+|---|---|
+| `employeeSalaryManagement.py` | Main in-memory FastAPI employee salary application |
+| `basic.py` | Basic Python and FastAPI function examples |
+| `fast_api_1.py` | Example FastAPI endpoint that returns employee data |
+| `db_connection_fastApi.py` | FastAPI endpoints that read employee records from a MySQL database |
+| `deleteQueryFastApi.py` | Example MySQL insert, delete, and update operations for the `emp` table |
+
+## MySQL Examples
+
+The two database example modules use MySQL with `MySQLdb`:
+
+- `db_connection_fastApi.py`
+  - `GET /get/db_data` — returns all records from the `emp` table
+  - `GET /get/{empId}` — returns an employee matching the supplied ID
+- `deleteQueryFastApi.py`
+  - `GET /delete/{empId}` — deletes an employee record
+  - `GET /insert/{empId},{empName},{salary}` — inserts an employee record
+
+Install the MySQL Python driver before running a database module:
+
+```powershell
+pip install fastapi uvicorn mysqlclient
+```
+
+The examples expect a MySQL database named `db_fastApi_119` with an `emp` table. Update the host, username, password, and table/column details in the source files if they differ from your local MySQL setup.
+
+Run a database module with Uvicorn, for example:
+
+```powershell
+uvicorn db_connection_fastApi:app --reload
+```
